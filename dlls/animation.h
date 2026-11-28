@@ -25,7 +25,7 @@ int LookupActivity(void* pmodel, entvars_t* pev, int activity);
 int LookupActivityHeaviest(void* pmodel, entvars_t* pev, int activity);
 int LookupSequence(void* pmodel, const char* label);
 // BSVR start
-// stock GetSequenceInfo removed, replaced by the extended version below (as in Half-Life-VR)
+// void GetSequenceInfo(void* pmodel, entvars_t* pev, float* pflFrameRate, float* pflGroundSpeed); - original, replaced by the extended version below (as in Half-Life-VR)
 // BSVR end
 int GetSequenceFlags(void* pmodel, entvars_t* pev);
 int LookupAnimationEvents(void* pmodel, entvars_t* pev, float flStart, float flEnd);
@@ -38,6 +38,7 @@ void SetBodygroup(void* pmodel, entvars_t* pev, int iGroup, int iValue);
 int GetBodygroup(void* pmodel, entvars_t* pev, int iGroup);
 
 // BSVR start
+// int GetAnimationEvent(void* pmodel, entvars_t* pev, MonsterEvent_t* pMonsterEvent, float flStart, float flEnd, int index); - original
 int GetAnimationEvent(void* pmodel, entvars_t* pev, MonsterEvent_t* pMonsterEvent, float flStart, float flEnd, int index, ClientAnimEvent_t* pClientAnimEvent = nullptr);
 // BSVR end
 bool ExtractBbox(void* pmodel, int sequence, float* mins, float* maxs);

@@ -1205,7 +1205,7 @@ void ClientPrecache()
 	PRECACHE_SOUND("debris/wood3.wav");
 
 	PRECACHE_SOUND("plats/train_use1.wav"); // use a train
-	// BVVR start
+	// BSVR start
 	PRECACHE_SOUND("plats/train_use2.wav"); // use a train in VR
 	// BSVR end
 
@@ -1278,7 +1278,10 @@ const char* GetGameDescription()
 	if (g_pGameRules) // this function may be called before the world has spawned, and the game rules initialized
 		return g_pGameRules->GetGameDescription();
 	else
+		// BSVR start
+		// return "Half-Life"; - original
 		return "Half-Life: Blue Shift VR";
+	// BSVR end
 }
 
 /*
@@ -1431,10 +1434,12 @@ void SetupVisibility(edict_t* pViewEntity, edict_t* pClient, unsigned char** pvs
 
 	org = pView->v.origin + pView->v.view_ofs;
 	// BSVR start
-	// if ((pView->v.flags & FL_DUCKING) != 0)
-	// {
-	// 	org = org + (VEC_HULL_MIN - VEC_DUCK_HULL_MIN);
-	// }
+#ifdef VR_SDK_ORIGINAL
+	if ((pView->v.flags & FL_DUCKING) != 0)
+	{
+		org = org + (VEC_HULL_MIN - VEC_DUCK_HULL_MIN);
+	}
+#endif
 	// BSVR end
 
 	*pvs = ENGINE_SET_PVS((float*)&org);

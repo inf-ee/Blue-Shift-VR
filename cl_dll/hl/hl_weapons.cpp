@@ -715,6 +715,8 @@ void HUD_WeaponsPostThink(local_state_s* from, local_state_s* to, usercmd_t* cmd
 	// BSVR start
 	// Or if the weapon is blocked (e.g. player is using a mounted gun) - Max Makes Mods, 2018-02-04
 	extern bool GetHUDWeaponBlocked();
+	// if ((player.pev->deadflag != (DEAD_DISCARDBODY + 1)) && - original
+	// 	!CL_IsDead() && 0 != player.pev->viewmodel && 0 == g_iUser1)
 	if ((player.pev->deadflag != (DEAD_DISCARDBODY + 1)) &&
 		!CL_IsDead() && 0 != player.pev->viewmodel && 0 == g_iUser1 && !GetHUDWeaponBlocked())
 	// BSVR end
@@ -785,14 +787,16 @@ void HUD_WeaponsPostThink(local_state_s* from, local_state_s* to, usercmd_t* cmd
 	// Make sure that weapon animation matches what the game .dll is telling us
 	//  over the wire ( fixes some animation glitches )
 	// BSVR start
-	// if (g_runfuncs && (HUD_GetWeaponAnim() != to->client.weaponanim))
-	// {
-	// 	//Make sure the 357 has the right body
-	// 	g_Python.pev->body = bIsMultiplayer() ? 1 : 0;
+#ifdef VR_SDK_ORIGINAL
+	if (g_runfuncs && (HUD_GetWeaponAnim() != to->client.weaponanim))
+	{
+		//Make sure the 357 has the right body
+		g_Python.pev->body = bIsMultiplayer() ? 1 : 0;
 
-	// 	// Force a fixed anim down to viewmodel
-	// 	HUD_SendWeaponAnim(to->client.weaponanim, pWeapon->pev->body, true);
-	// }
+		// Force a fixed anim down to viewmodel
+		HUD_SendWeaponAnim(to->client.weaponanim, pWeapon->pev->body, true);
+	}
+#endif
 	// BSVR end
 
 	for (i = 0; i < MAX_WEAPONS; i++)

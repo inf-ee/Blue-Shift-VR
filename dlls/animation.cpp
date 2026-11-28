@@ -116,13 +116,15 @@ bool ExtractBbox(void* pmodel, int sequence, float* mins, float* maxs)
 	// BSVR end
 
 	// BSVR start - original code
-	// mins[0] = pseqdesc[sequence].bbmin[0];
-	// mins[1] = pseqdesc[sequence].bbmin[1];
-	// mins[2] = pseqdesc[sequence].bbmin[2];
+#ifdef VR_SDK_ORIGINAL
+	mins[0] = pseqdesc[sequence].bbmin[0];
+	mins[1] = pseqdesc[sequence].bbmin[1];
+	mins[2] = pseqdesc[sequence].bbmin[2];
 
-	// maxs[0] = pseqdesc[sequence].bbmax[0];
-	// maxs[1] = pseqdesc[sequence].bbmax[1];
-	// maxs[2] = pseqdesc[sequence].bbmax[2];
+	maxs[0] = pseqdesc[sequence].bbmax[0];
+	maxs[1] = pseqdesc[sequence].bbmax[1];
+	maxs[2] = pseqdesc[sequence].bbmax[2];
+#endif
 	// BSVR end
 
 	return true;
@@ -270,7 +272,38 @@ void SequencePrecache(void* pmodel, const char* pSequenceName)
 }
 
 // BSVR start
-// stock GetSequenceInfo removed, replaced by the extended version further below (as in Half-Life-VR)
+// stock GetSequenceInfo, replaced by the extended version further below (as in Half-Life-VR) - original:
+// void GetSequenceInfo(void* pmodel, entvars_t* pev, float* pflFrameRate, float* pflGroundSpeed)
+// {
+// 	studiohdr_t* pstudiohdr;
+//
+// 	pstudiohdr = (studiohdr_t*)pmodel;
+// 	if (!pstudiohdr)
+// 		return;
+//
+// 	mstudioseqdesc_t* pseqdesc;
+//
+// 	if (pev->sequence < 0 || pev->sequence >= pstudiohdr->numseq)
+// 	{
+// 		*pflFrameRate = 0.0;
+// 		*pflGroundSpeed = 0.0;
+// 		return;
+// 	}
+//
+// 	pseqdesc = (mstudioseqdesc_t*)((byte*)pstudiohdr + pstudiohdr->seqindex) + (int)pev->sequence;
+//
+// 	if (pseqdesc->numframes > 1)
+// 	{
+// 		*pflFrameRate = 256 * pseqdesc->fps / (pseqdesc->numframes - 1);
+// 		*pflGroundSpeed = sqrt(pseqdesc->linearmovement[0] * pseqdesc->linearmovement[0] + pseqdesc->linearmovement[1] * pseqdesc->linearmovement[1] + pseqdesc->linearmovement[2] * pseqdesc->linearmovement[2]);
+// 		*pflGroundSpeed = *pflGroundSpeed * pseqdesc->fps / (pseqdesc->numframes - 1);
+// 	}
+// 	else
+// 	{
+// 		*pflFrameRate = 256.0;
+// 		*pflGroundSpeed = 0.0;
+// 	}
+// }
 
 int GetNumSequences(void* pmodel)
 {
@@ -340,6 +373,7 @@ int GetSequenceFlags(void* pmodel, entvars_t* pev)
 
 
 // BSVR start
+// int GetAnimationEvent(void* pmodel, entvars_t* pev, MonsterEvent_t* pMonsterEvent, float flStart, float flEnd, int index) - original
 int GetAnimationEvent(void* pmodel, entvars_t* pev, MonsterEvent_t* pMonsterEvent, float flStart, float flEnd, int index, ClientAnimEvent_t* pClientAnimEvent)
 // BSVR end
 {
@@ -373,13 +407,21 @@ int GetAnimationEvent(void* pmodel, entvars_t* pev, MonsterEvent_t* pMonsterEven
 
 	for (; index < pseqdesc->numevents; index++)
 	{
+		// BSVR start - client-side events are checked below and passed to pClientAnimEvent
+#ifdef VR_SDK_ORIGINAL
+		// Don't send client-side events to the server AI
+		if (pevent[index].event >= EVENT_CLIENT)
+			continue;
+#endif
+		// BSVR end
+
 		if ((pevent[index].frame >= flStart && pevent[index].frame < flEnd) ||
 			((pseqdesc->flags & STUDIO_LOOPING) != 0 && flEnd >= pseqdesc->numframes - 1 && pevent[index].frame < flEnd - pseqdesc->numframes + 1))
 		{
+			// BSVR start
 			// Don't send client-side events to the server AI
 			if (pevent[index].event >= EVENT_CLIENT)
 			{
-				// BSVR start
 				if (pClientAnimEvent)
 				{
 					pClientAnimEvent->isSet = true;
@@ -387,18 +429,18 @@ int GetAnimationEvent(void* pmodel, entvars_t* pev, MonsterEvent_t* pMonsterEven
 					pClientAnimEvent->options = pevent[index].options;
 					return index + 1;
 				}
-				// BSVR end
 			}
 			else
 			{
-				// BSVR start
 				if (pClientAnimEvent)
 					pClientAnimEvent->isSet = false;
 				// BSVR end
 				pMonsterEvent->event = pevent[index].event;
 				pMonsterEvent->options = pevent[index].options;
 				return index + 1;
+				// BSVR start
 			}
+			// BSVR end
 		}
 	}
 	return 0;

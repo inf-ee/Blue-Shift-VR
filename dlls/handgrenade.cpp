@@ -121,7 +121,7 @@ void CHandGrenade::WeaponIdle()
 	if (m_flReleaseThrow == 0 && 0 != m_flStartThrow)
 		m_flReleaseThrow = gpGlobals->time;
 
-	// BSVR - commented out
+	// BSVR start - commented out
 	// if (m_flTimeWeaponIdle > UTIL_WeaponTimeBase())
 	// 	return;
 	// BSVR end
@@ -169,18 +169,20 @@ void CHandGrenade::WeaponIdle()
 #endif
 
 		// commented out original
-		// if (flVel < 500)
-		// {
-		// 	SendWeaponAnim(HANDGRENADE_THROW1);
-		// }
-		// else if (flVel < 1000)
-		// {
-		// 	SendWeaponAnim(HANDGRENADE_THROW2);
-		// }
-		// else
-		// {
-		// 	SendWeaponAnim(HANDGRENADE_THROW3);
-		// }
+#ifdef VR_SDK_ORIGINAL
+		if (flVel < 500)
+		{
+			SendWeaponAnim(HANDGRENADE_THROW1);
+		}
+		else if (flVel < 1000)
+		{
+			SendWeaponAnim(HANDGRENADE_THROW2);
+		}
+		else
+		{
+			SendWeaponAnim(HANDGRENADE_THROW3);
+		}
+#endif
 		// BSVR end
 
 		// player "shoot" animation

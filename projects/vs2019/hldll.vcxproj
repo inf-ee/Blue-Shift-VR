@@ -242,7 +242,6 @@ cmd /c ""$(ProjectDir)..\..\filecopy.bat" "$(SolutionDir)../../network" "" "delt
     <ClCompile Include="..\..\dlls\vr\VRMovementHandler.cpp" />
     <ClCompile Include="..\..\dlls\vr\VRPhysicsHelper.cpp" />
     <ClCompile Include="..\..\dlls\vr\VRRotatableEnt.cpp" />
-    <ClCompile Include="..\..\dlls\vr\VRAnimatedModelHelper.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\dlls\vr\hlmv_mathlib.h" />

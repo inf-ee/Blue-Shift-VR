@@ -298,11 +298,6 @@ int __MsgFunc_VRUpdEgon(const char* pszName, int iSize, void* pbuf)
 
 	return 0;
 }
-
-int __MsgFunc_VRTouch(const char* pszName, int iSize, void* pbuf)
-{
-	return static_cast<int>(gHUD.MsgFunc_VRTouch(pszName, iSize, pbuf));
-}
 // BSVR end
 
 int __MsgFunc_MOTD(const char* pszName, int iSize, void* pbuf)
@@ -434,7 +429,6 @@ void CHud::Init()
 	HOOK_MESSAGE(GrbdLddr);
 	HOOK_MESSAGE(PullLdg);
 	HOOK_MESSAGE(VRUpdEgon);
-	HOOK_MESSAGE(VRTouch);
 	HOOK_MESSAGE(VRWlkWl);
 	HOOK_MESSAGE(VRLvlChng);
 	HOOK_MESSAGE(VRAchvmnt);

@@ -2,14 +2,14 @@
     "action_manifest_version": 2,
     "alias_info": {},
     "bindings": {
-        "/actions/haptics": {
+        "/actions/haptic": {
             "haptics": [
                 {
-                    "output": "/actions/poses/in/hapticvibration",
+                    "output": "/actions/haptic/out/hapticvibration",
                     "path": "/user/hand/left/output/haptic"
                 },
                 {
-                    "output": "/actions/poses/in/hapticvibration",
+                    "output": "/actions/haptic/out/hapticvibration",
                     "path": "/user/hand/right/output/haptic"
                 }
             ]

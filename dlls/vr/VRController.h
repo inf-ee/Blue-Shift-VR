@@ -11,13 +11,6 @@ class CVRControllerModel;
 class VRController
 {
 public:
-	enum class TouchType
-	{
-		LIGHT_TOUCH,
-		NORMAL_TOUCH,
-		HARD_TOUCH
-	};
-
 	void Update(CBasePlayer* pPlayer, const int timestamp, const bool isValid, const bool isMirrored, const Vector& offset, const Vector& angles, const Vector& velocity, bool isDragging, bool isFiring, VRControllerID id, int weaponId);
 	void PostFrame();
 
@@ -91,7 +84,6 @@ public:
 		Vector& entityLastOrigin,
 		Vector& playerLastOrigin) const;
 
-	void AddTouch(TouchType touch, float duration = 0.f);
 
 private:
 	void UpdateModel(CBasePlayer* pPlayer);
@@ -138,6 +130,4 @@ private:
 		m_radius = 0.f;
 		m_attachments.clear();
 	}
-
-	std::unordered_map<TouchType, float> m_touches;
 };

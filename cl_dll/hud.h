@@ -563,9 +563,6 @@ public:
 	float m_screenShakeDuration = 0;
 	float m_screenShakeFrequency = 0;
 	bool m_hasScreenShake = false;
-
-	float m_vrLeftHandTouchVibrateIntensity = 0.f;
-	float m_vrRightHandTouchVibrateIntensity = 0.f;
 	// BSVR end
 
 	HSPRITE m_hsprCursor;
@@ -672,7 +669,6 @@ public:
 	bool MsgFunc_VRScrnShke(const char* pszName, int iSize, void* pbuf);
 	bool MsgFunc_GrbdLddr(const char* pszName, int iSize, void* pbuf);
 	bool MsgFunc_PullLdg(const char* pszName, int iSize, void* pbuf);
-	bool MsgFunc_VRTouch(const char* pszName, int iSize, void* pbuf);
 	// BSVR end
 
 	// Screen information

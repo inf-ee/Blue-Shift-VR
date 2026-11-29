@@ -247,19 +247,4 @@ bool CHud::MsgFunc_PullLdg(const char* pszName, int iSize, void* pbuf)
 	m_vrIsPullingOnLedge = READ_BYTE() != 0;
 	return true;
 }
-
-bool CHud::MsgFunc_VRTouch(const char* pszName, int iSize, void* pbuf)
-{
-	BEGIN_READ(pbuf, iSize);
-	bool isLeftHand = READ_BYTE() != 0;
-	if (isLeftHand)
-	{
-		m_vrLeftHandTouchVibrateIntensity = READ_FLOAT();
-	}
-	else
-	{
-		m_vrRightHandTouchVibrateIntensity = READ_FLOAT();
-	}
-	return true;
-}
 // BSVR end

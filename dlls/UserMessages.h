@@ -65,7 +65,6 @@ inline int gmsgVRGrabbedLadder = 0;
 inline int gmsgVRPullingLedge = 0;
 inline int gmsgVRUpdateEgon = 0;
 inline int gmsgVRScreenShake = 0;
-inline int gmsgVRTouch = 0;
 inline int gmsgVRWalkedIntoWall = 0;
 inline int gmsgVRLevelChange = 0;
 inline int gmsgVRAchievement = 0;

@@ -32,7 +32,7 @@
     ],
     "actions": [
         {
-            "name": "/actions/haptic/in/HapticVibration",
+            "name": "/actions/haptic/out/HapticVibration",
             "type": "vibration"
         },
         {

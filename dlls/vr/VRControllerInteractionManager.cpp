@@ -466,36 +466,6 @@ void VRControllerInteractionManager::CheckAndPressButtons(CBasePlayer* pPlayer, 
 			// UTIL_VRGiveAchievement(pPlayer, VRAchievement::GEN_PETDOGGO);
 		}
 
-		// vibrate if touching something solid (but not if we are dragging it!)
-		if (isTouching && pEntity->m_vrDragger != pPlayer && pEntity->m_vrDragController != controller.GetID() && !controller.IsDraggedEntity(pEntity))
-		{
-			if ((pEntity->pev->solid != SOLID_NOT && pEntity->pev->solid != SOLID_TRIGGER) || (pEntity->pev->solid == SOLID_TRIGGER && (pEntity->pev->movetype == MOVETYPE_TOSS || pEntity->pev->movetype == MOVETYPE_BOUNCE)) || pEntity->IsDraggable())
-			{
-				if (isHitting)
-				{
-					if (pEntity->pev->solid == SOLID_BSP)
-					{
-						controller.AddTouch(VRController::TouchType::HARD_TOUCH, 0.1f);
-					}
-					else
-					{
-						controller.AddTouch(VRController::TouchType::NORMAL_TOUCH, 0.1f);
-					}
-				}
-				else
-				{
-					if (pEntity->pev->solid == SOLID_BSP)
-					{
-						controller.AddTouch(VRController::TouchType::NORMAL_TOUCH, 0.1f);
-					}
-					else
-					{
-						controller.AddTouch(VRController::TouchType::LIGHT_TOUCH, 0.1f);
-					}
-				}
-			}
-		}
-
 		if (HandleGrabbables(pPlayer, pEntity, controller, interaction))
 			;
 		else if (HandleButtonsAndDoors(pPlayer, pEntity, controller, interaction))

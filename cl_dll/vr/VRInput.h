@@ -97,11 +97,8 @@ public:
 
 	enum class FeedbackType
 	{
-		LEFTTOUCH,
-		RIGHTTOUCH,
 		RECOIL,
 		EARTHQUAKE,
-		ONTRAIN,
 		WATERSPLASH,
 		DAMAGE
 	};
@@ -129,7 +126,6 @@ public:
 
 	bool m_vrInputThisFrame = false;
 
-	float damageintensity = 0.f;
 	float recoilintensity = 0.f;
 
 	inline bool IsInGame() { return m_isInGame; }
@@ -182,8 +178,7 @@ private:
 	void SendMouseButtonUpToHLWindow(float x, float y);
 
 	void FireFeedbacks();
-	void FireFeedback(FeedbackType feedback, int damageType, float durationInSeconds, float frequency, float amplitude);
-	void FireDamageFeedback(const std::string& action, float durationInSeconds, float frequency, float amplitude);
+	void FireFeedback(FeedbackType feedback, float durationInSeconds, float frequency, float amplitude);
 
 	bool UpdateActionStates(std::vector<vr::VRActiveActionSet_t>& actionSets);
 
@@ -202,6 +197,9 @@ private:
 
 	bool m_isInGame{false};
 	bool m_isInMenu{true};
+
+	// Health at the last frame in the game, -1 outside it: damage vibration fires when it drops
+	int m_lastHealth{-1};
 
 public:
 	std::unordered_map<vr::ETrackedControllerRole, std::array<float, vr::VRFinger_Count>> m_fallbackFingerCurlData;

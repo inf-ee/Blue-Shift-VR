@@ -1,6 +1,6 @@
 {
   "/actions/haptic": "Haptic",
-  "/actions/haptic/in/HapticVibration": "Haptic Vibration",
+  "/actions/haptic/out/HapticVibration": "Haptic Vibration",
 
   "/actions/poses": "Poses",
   "/actions/poses/in/HandPoseLeft": "Hand Pose (Left)",

@@ -2009,7 +2009,6 @@ bool CBasePlayer::CheckVRTRainButtonTouched(const Vector& buttonLeftPos, const V
 		{
 			if (VRPhysicsHelper::Instance().ModelIntersectsLine(controller.GetModel(), buttonLeftPos, buttonRightPos))
 			{
-				controller.AddTouch(VRController::TouchType::LIGHT_TOUCH, 0.1f);
 				return true;
 			}
 		}

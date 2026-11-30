@@ -114,7 +114,6 @@ void VRSettings::Init()
 	RegisterCVAR("vr_weaponscale", "1");
 	RegisterCVAR("vr_world_scale", "0.97");
 	RegisterCVAR("vr_world_z_strech", "1");
-	RegisterCVAR("vr_xenjumpthingies_teleporteronly", "0");
 	RegisterCVAR("vr_autocrouch_enabled", "0"); // BSVR changed to disabled
 	RegisterCVAR("vr_tankcontrols", "2");
 	RegisterCVAR("vr_tankcontrols_max_distance", "128");

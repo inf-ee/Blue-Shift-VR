@@ -1132,11 +1132,6 @@ void CTriggerOnce::Spawn()
 
 void CBaseTrigger::MultiTouch(CBaseEntity* pOther)
 {
-	// BSVR start
-	if (pOther->IsPlayer() && m_isXenJumpTrigger && CVAR_GET_FLOAT("vr_xenjumpthingies_teleporteronly") != 0.f)
-		return;
-	// BSVR end
-
 	entvars_t* pevToucher;
 
 	pevToucher = pOther->pev;
@@ -1943,11 +1938,6 @@ void CTriggerPush::Spawn()
 
 void CTriggerPush::Touch(CBaseEntity* pOther)
 {
-	// BSVR start
-	if (pOther->IsPlayer() && m_isXenJumpTrigger && CVAR_GET_FLOAT("vr_xenjumpthingies_teleporteronly") != 0.f)
-		return;
-	// BSVR end
-
 	entvars_t* pevToucher = pOther->pev;
 
 	// UNDONE: Is there a better way than health to detect things that have physics? (clients/monsters)

@@ -497,7 +497,10 @@ V_CalcRefdef
 */
 void V_CalcNormalRefdef(struct ref_params_s* pparams)
 {
-	cl_entity_t *ent, *view;
+	// BSVR start - view is only used in the disabled view model code
+	// cl_entity_t *ent, *view; - original
+	cl_entity_t* ent;
+	// BSVR end
 	int i;
 	Vector angles;
 	float bob, waterOffset;

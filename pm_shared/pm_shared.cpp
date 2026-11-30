@@ -2257,7 +2257,9 @@ void PM_Duck()
 {
 	int i;
 	float time;
-	float duckFraction;
+	// BSVR start - only used in the disabled duck view height code
+	// float duckFraction; - original
+	// BSVR end
 
 	int buttonsChanged = (pmove->oldbuttons ^ pmove->cmd.buttons); // These buttons have changed this frame
 	int nButtonPressed = buttonsChanged & pmove->cmd.buttons;	   // The changed ones still down are "pressed"

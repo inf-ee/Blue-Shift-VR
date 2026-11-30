@@ -1020,7 +1020,7 @@ int CBreakable::VRSpawnGibs(const char* model,
 				direction.x = g_engfuncs.pfnRandomFloat(-1.0f, 1.0f);
 				direction.y = g_engfuncs.pfnRandomFloat(-1.0f, 1.0f);
 				direction.z = g_engfuncs.pfnRandomFloat(-1.0f, 1.0f);
-				direction.Normalize();
+				direction = direction.Normalize();
 			}
 
 			pGib->pev->velocity.x = direction.x + g_engfuncs.pfnRandomFloat(-random, random);

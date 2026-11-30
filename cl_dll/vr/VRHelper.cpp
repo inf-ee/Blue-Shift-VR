@@ -527,9 +527,9 @@ Vector VRHelper::GetHLAnglesFromVRMatrix(const Matrix4& mat)
 	Vector right{rightInVRSpace.x, -rightInVRSpace.z, rightInVRSpace.y};
 	Vector up{upInVRSpace.x, -upInVRSpace.z, upInVRSpace.y};
 
-	forward.Normalize();
-	right.Normalize();
-	up.Normalize();
+	forward = forward.Normalize();
+	right = right.Normalize();
+	up = up.Normalize();
 
 	Vector angles;
 	GetAnglesFromVectors(forward, right, up, angles);

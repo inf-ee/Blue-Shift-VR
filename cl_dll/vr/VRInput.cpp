@@ -324,28 +324,28 @@ void VRInput::FireFeedbacks()
 	// LEFTTOUCH
 	if (gHUD.m_vrLeftHandTouchVibrateIntensity > 0.f)
 	{
-		FireFeedback(FeedbackType::LEFTTOUCH, 0, 0.1f, 1.f * (std::max)(1.f, gHUD.m_vrLeftHandTouchVibrateIntensity), (std::min)(1.f, gHUD.m_vrLeftHandTouchVibrateIntensity));
+		FireFeedback(FeedbackType::LEFTTOUCH, 0.1f, 1.f * (std::max)(1.f, gHUD.m_vrLeftHandTouchVibrateIntensity), (std::min)(1.f, gHUD.m_vrLeftHandTouchVibrateIntensity));
 		gHUD.m_vrLeftHandTouchVibrateIntensity = 0.f;
 	}
 
 	// RIGHTTOUCH
 	if (gHUD.m_vrRightHandTouchVibrateIntensity > 0.f)
 	{
-		FireFeedback(FeedbackType::LEFTTOUCH, 0, 0.1f, 1.f * (std::max)(1.f, gHUD.m_vrRightHandTouchVibrateIntensity), (std::min)(1.f, gHUD.m_vrRightHandTouchVibrateIntensity));
+		FireFeedback(FeedbackType::RIGHTTOUCH, 0.1f, 1.f * (std::max)(1.f, gHUD.m_vrRightHandTouchVibrateIntensity), (std::min)(1.f, gHUD.m_vrRightHandTouchVibrateIntensity));
 		gHUD.m_vrRightHandTouchVibrateIntensity = 0.f;
 	}
 
 	// RECOIL
 	if (recoilintensity > 0.f)
 	{
-		FireFeedback(FeedbackType::RECOIL, gHUD.m_Health.m_bitsDamage, 0.1f, 4.f * (std::max)(1.f, recoilintensity), (std::min)(1.f, recoilintensity));
+		FireFeedback(FeedbackType::RECOIL, 0.1f, 4.f * (std::max)(1.f, recoilintensity), (std::min)(1.f, recoilintensity));
 		recoilintensity = 0.f;
 	}
 
 	// EARTHQUAKE
 	if (gHUD.m_hasScreenShake)
 	{
-		FireFeedback(FeedbackType::EARTHQUAKE, 0, gHUD.m_screenShakeDuration, gHUD.m_screenShakeFrequency, (std::min)(1.f, gHUD.m_screenShakeAmplitude));
+		FireFeedback(FeedbackType::EARTHQUAKE, gHUD.m_screenShakeDuration, gHUD.m_screenShakeFrequency, (std::min)(1.f, gHUD.m_screenShakeAmplitude));
 		gHUD.m_hasScreenShake = false;
 	}
 
@@ -358,7 +358,7 @@ void VRInput::FireFeedbacks()
 			if (groundent && groundent->curstate.solid == SOLID_BSP && groundent->curstate.velocity.Length() > 0.f)
 			{
 				float intensity = groundent->curstate.velocity.Length() / 100.f;
-				FireFeedback(FeedbackType::ONTRAIN, 0, 0.1f, 1.f * (std::max)(1.f, intensity), (std::min)(1.f, intensity));
+				FireFeedback(FeedbackType::ONTRAIN, 0.1f, 1.f * (std::max)(1.f, intensity), (std::min)(1.f, intensity));
 			}
 		}
 
@@ -366,158 +366,47 @@ void VRInput::FireFeedbacks()
 		if ((pmove->oldwaterlevel == 0 && pmove->waterlevel != 0) ||
 			(pmove->oldwaterlevel != 0 && pmove->waterlevel == 0))
 		{
-			FireFeedback(FeedbackType::WATERSPLASH, 0, 0.5f, 2.f, 0.5f);
+			FireFeedback(FeedbackType::WATERSPLASH, 0.5f, 2.f, 0.5f);
 		}
 	}
 
 	// DAMAGE
 	if (damageintensity > 0.f)
 	{
-		FireFeedback(FeedbackType::DAMAGE, gHUD.m_Health.m_bitsDamage, 0.1f, 4.f * (std::max)(1.f, damageintensity), (std::min)(1.f, damageintensity));
+		FireFeedback(FeedbackType::DAMAGE, 0.1f, 4.f * (std::max)(1.f, damageintensity), (std::min)(1.f, damageintensity));
 	}
 }
 
-void VRInput::FireFeedback(FeedbackType feedback, int damageType, float durationInSeconds, float frequency, float amplitude)
+void VRInput::FireFeedback(FeedbackType feedback, float durationInSeconds, float frequency, float amplitude)
 {
-	bool leftHandMode = CVAR_GET_FLOAT("vr_lefthand_mode") != 0.f;
+	// The manifest has one vibration action, bound to both hands: the device argument picks the hand
+	auto it = m_actionSets["haptic"].feedbackActions.find("HapticVibration");
+	if (it == m_actionSets["haptic"].feedbackActions.end())
+		return;
 
-	vr::VRInputValueHandle_t leftHandHandle = vr::k_ulInvalidInputValueHandle;
-	vr::VRInputValueHandle_t rightHandHandle = vr::k_ulInvalidInputValueHandle;
-	vr::VRInput()->GetInputSourceHandle("/user/hand/left", &leftHandHandle);
-	vr::VRInput()->GetInputSourceHandle("/user/hand/right", &rightHandHandle);
-
-	vr::VRActionHandle_t handle{0};
-	vr::VRInputValueHandle_t device = vr::k_ulInvalidInputValueHandle;
-
+	const char* hand = nullptr;
 	switch (feedback)
 	{
 	case FeedbackType::LEFTTOUCH:
-		handle = m_actionSets["feedback"].feedbackActions["LeftTouch"];
-		device = leftHandHandle;
+		hand = "/user/hand/left";
 		break;
 	case FeedbackType::RIGHTTOUCH:
-		handle = m_actionSets["feedback"].feedbackActions["RightTouch"];
-		device = rightHandHandle;
+		hand = "/user/hand/right";
 		break;
 	case FeedbackType::RECOIL:
-		handle = m_actionSets["feedback"].feedbackActions["Recoil"];
-		device = (leftHandMode) ? leftHandHandle : rightHandHandle;
+		// The weapon hand, read every time: vr_lefthand_mode can change at any moment
+		hand = (CVAR_GET_FLOAT("vr_lefthand_mode") != 0.f) ? "/user/hand/left" : "/user/hand/right";
 		break;
-	case FeedbackType::EARTHQUAKE:
-		handle = m_actionSets["feedback"].feedbackActions["Earthquake"];
-		break;
-	case FeedbackType::ONTRAIN:
-		handle = m_actionSets["feedback"].feedbackActions["TrainShake"];
-		break;
-	case FeedbackType::WATERSPLASH:
-		handle = m_actionSets["feedback"].feedbackActions["WaterSplash"];
-		break;
-	case FeedbackType::DAMAGE:
-		handle = m_actionSets["damagefeedback"].feedbackActions["All"];
-		if (damageType == DMG_GENERIC)
-		{
-			FireDamageFeedback("Generic", durationInSeconds, frequency, amplitude);
-		}
-		else
-		{
-			if ((damageType & DMG_CRUSH) != 0)
-			{
-				FireDamageFeedback("Crush", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_BULLET) != 0)
-			{
-				FireDamageFeedback("Bullet", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_SLASH) != 0)
-			{
-				FireDamageFeedback("Slash", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_BURN) != 0)
-			{
-				FireDamageFeedback("Burn", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_FREEZE) != 0)
-			{
-				FireDamageFeedback("Freeze", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_FALL) != 0)
-			{
-				FireDamageFeedback("Fall", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_BLAST) != 0)
-			{
-				FireDamageFeedback("Blast", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_CLUB) != 0)
-			{
-				FireDamageFeedback("Club", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_SHOCK) != 0)
-			{
-				FireDamageFeedback("Shock", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_SONIC) != 0)
-			{
-				FireDamageFeedback("Sonic", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_ENERGYBEAM) != 0)
-			{
-				FireDamageFeedback("EnergyBeam", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_DROWN) != 0)
-			{
-				FireDamageFeedback("Drown", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_NERVEGAS) != 0)
-			{
-				FireDamageFeedback("Nervegas", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_POISON) != 0)
-			{
-				FireDamageFeedback("Poison", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_RADIATION) != 0)
-			{
-				FireDamageFeedback("Radiation", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_ACID) != 0)
-			{
-				FireDamageFeedback("Acid", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_SLOWBURN) != 0)
-			{
-				FireDamageFeedback("SlowBurn", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_SLOWFREEZE) != 0)
-			{
-				FireDamageFeedback("SlowFreeze", durationInSeconds, frequency, amplitude);
-			}
-			if ((damageType & DMG_MORTAR) != 0)
-			{
-				FireDamageFeedback("Mortar", durationInSeconds, frequency, amplitude);
-			}
-		}
+	default:
+		// Earthquake, train, water splash and damage: both hands
 		break;
 	}
 
-	// TODO: Collect/Combine vibrations for left and right controllers, and then call
-	// TriggerHapticVibrationAction with /actions/haptic/in/HapticVibration for left and right controller
+	vr::VRInputValueHandle_t device = vr::k_ulInvalidInputValueHandle;
+	if (hand != nullptr && vr::VRInput()->GetInputSourceHandle(hand, &device) != vr::VRInputError_None)
+		return;
 
-	//vr::VRInput()->TriggerHapticVibrationAction(handle, 0.f, durationInSeconds, frequency, amplitude, device);
-
-	if (feedback != FeedbackType::DAMAGE)
-	{
-		//vr::VRInput()->TriggerHapticVibrationAction(m_actionSets["feedback"].feedbackActions["All"], 0.f, durationInSeconds, frequency, amplitude, device);
-		if (feedback != FeedbackType::RECOIL)
-		{
-			//vr::VRInput()->TriggerHapticVibrationAction(m_actionSets["feedback"].feedbackActions["AllButRecoil"], 0.f, durationInSeconds, frequency, amplitude, device);
-		}
-	}
-}
-
-void VRInput::FireDamageFeedback(const std::string& action, float durationInSeconds, float frequency, float amplitude)
-{
-	//vr::VRInput()->TriggerHapticVibrationAction(m_actionSets["damagefeedback"].feedbackActions[action], 0.f, durationInSeconds, frequency, amplitude, vr::k_ulInvalidInputValueHandle);
+	vr::VRInput()->TriggerHapticVibrationAction(it->second, 0.f, durationInSeconds, frequency, amplitude, device);
 }
 
 void VRInput::HandleInput(bool isInGame, bool isInMenu)

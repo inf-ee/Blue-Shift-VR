@@ -182,8 +182,7 @@ private:
 	void SendMouseButtonUpToHLWindow(float x, float y);
 
 	void FireFeedbacks();
-	void FireFeedback(FeedbackType feedback, int damageType, float durationInSeconds, float frequency, float amplitude);
-	void FireDamageFeedback(const std::string& action, float durationInSeconds, float frequency, float amplitude);
+	void FireFeedback(FeedbackType feedback, float durationInSeconds, float frequency, float amplitude);
 
 	bool UpdateActionStates(std::vector<vr::VRActiveActionSet_t>& actionSets);
 

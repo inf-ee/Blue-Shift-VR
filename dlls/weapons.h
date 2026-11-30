@@ -88,7 +88,7 @@ private:
 #define ITEM_BATTERY 4
 
 // BSVR start
-#define WEAPON_BAREHAND    16
+#define WEAPON_BAREHAND    255
 // BSVR end
 
 #define MAX_NORMAL_BATTERY 100

@@ -92,7 +92,7 @@ HL1_OBJS = \
 	$(HL1_OBJ_DIR)/vgui_SpectatorPanel.o \
 	$(HL1_OBJ_DIR)/vgui_teammenu.o \
 	$(HL1_OBJ_DIR)/voice_status.o \
-	$(HL1_OBJ_DIR)/vr/Matrices.o \
+	$(HL1_OBJ_DIR)/external/songho/Matrices.o \
 	$(HL1_OBJ_DIR)/vr/VRCommon.o \
 	$(HL1_OBJ_DIR)/vr/VRHelper.o \
 	$(HL1_OBJ_DIR)/vr/VRRandom.o \
@@ -120,7 +120,7 @@ HL1_OBJS = \
 	$(HL1_OBJ_DIR)/vr/VRWeaponWheel.o \
 	$(HL1_OBJ_DIR)/vr/VRRenderer.o \
 	$(HL1_OBJ_DIR)/vr/VRTextureHelper.o \
-	$(HL1_OBJ_DIR)/vr/lodepng.o \
+	$(HL1_OBJ_DIR)/external/lodepng/lodepng.o \
 	$(HL1_OBJ_DIR)/vr/vr_gl.o \
 
 HL1_PARTICLEMAN_OBJS = \
@@ -284,6 +284,10 @@ $(SDK_OBJ_DIR)/public/%.o: $(SDK_DIR)/public/%.cpp
 
 $(HL1_OBJ_DIR)/vr/%.o: $(HL_SRC_DIR)/vr/%.cpp $(filter-out $(wildcard  $(VR_OBJ_DIR)),  $(VR_OBJ_DIR))
 	$(DO_CC)
+
+# Third-party code the VR code uses
+$(HL1_OBJ_DIR)/external/%.o: $(SOURCE_DIR)/external/%.cpp
+	mkdir -p $(dir $@) && $(DO_CC)
 
 $(HL1_OBJ_DIR)/%.o: $(HL_SRC_DIR)/%.cpp $(filter-out $(wildcard  $(HL1_OBJ_DIR)),  $(HL1_OBJ_DIR))
 	$(DO_CC)

@@ -2,9 +2,9 @@
 
 #include <array>
 
-#include "openvr.h"
+#include "openvr/openvr.h"
 
-#include "Matrices.h"
+#include "songho/Matrices.h"
 
 #include "vr/VRShared.h"
 

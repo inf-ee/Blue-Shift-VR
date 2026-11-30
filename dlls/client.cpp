@@ -2291,35 +2291,9 @@ GetHullBounds
 ================================
 */
 
-// BSVR start
-int InternalGetHullBounds(int hullnumber, float* mins, float* maxs)
-{
-	switch (hullnumber)
-	{
-	case 0: // Normal player
-		VEC_HULL_MIN.CopyToArray(mins);
-		VEC_HULL_MAX.CopyToArray(maxs);
-		return 1;
-	case 1: // Crouched player
-		VEC_DUCK_HULL_MIN.CopyToArray(mins);
-		VEC_DUCK_HULL_MAX.CopyToArray(maxs);
-		return 1;
-	case 2: // Point based hull
-		Vector{}.CopyToArray(mins);
-		Vector{}.CopyToArray(maxs);
-		return 1;
-	}
-
-	return 0;
-}
-// BSVR end
-
 int GetHullBounds(int hullnumber, float* mins, float* maxs)
 {
-	// BSVR start
-	// return static_cast<int>(PM_GetHullBounds(hullnumber, mins, maxs)); - original
-	return InternalGetHullBounds(hullnumber, mins, maxs);
-	// BSVR end
+	return static_cast<int>(PM_GetHullBounds(hullnumber, mins, maxs));
 }
 
 /*

@@ -29,7 +29,6 @@
 
 // BSVR start
 #include "vr/VRRenderer.h"
-#include <unordered_set>
 // BSVR end
 
 //

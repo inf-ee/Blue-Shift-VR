@@ -27,7 +27,6 @@
 #include "vr/DoOnDestruct.h"
 #include "vr/VRShared.h"
 #include "vr/VRRenderer.h"
-#include <math.h>
 // BSVR end
 
 extern cvar_t* tfc_newmodels;

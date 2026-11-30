@@ -3675,10 +3675,7 @@ void PM_CheckParamters()
 	}
 
 	if ((pmove->flags & FL_FROZEN) != 0 ||
-		// BSVR start - renamed from FL_ONTRAIN
-		// (pmove->flags & FL_ONTRAIN) != 0 || - original
-		(pmove->flags & FL_STUCK_ONTRAIN) != 0 ||
-		// BSVR end
+		(pmove->flags & FL_ONTRAIN) != 0 ||
 		0 != pmove->dead)
 	{
 		pmove->cmd.forwardmove = 0;
@@ -3910,9 +3907,9 @@ void PM_PlayerMove(qboolean server)
 
 	g_onladder = false;
 	// Don't run ladder code if dead or on a train
-	// BSVR start - added pmoveIgnoreLadders check, renamed from FL_ONTRAIN
+	// BSVR start - added pmoveIgnoreLadders check
 	// if (0 == pmove->dead && (pmove->flags & FL_ONTRAIN) == 0) - original
-	if (0 == pmove->dead && (pmove->flags & FL_STUCK_ONTRAIN) == 0 && !pmoveIgnoreLadders)
+	if (0 == pmove->dead && (pmove->flags & FL_ONTRAIN) == 0 && !pmoveIgnoreLadders)
 	// BSVR end
 	{
 		pLadder = PM_Ladder();
@@ -3927,10 +3924,7 @@ void PM_PlayerMove(qboolean server)
 	PM_Duck();
 
 	// Don't run ladder code if dead or on a train
-	// BSVR start - renamed from FL_ONTRAIN
-	// if (0 == pmove->dead && (pmove->flags & FL_ONTRAIN) == 0) - original
-	if (0 == pmove->dead && (pmove->flags & FL_STUCK_ONTRAIN) == 0)
-	// BSVR end
+	if (0 == pmove->dead && (pmove->flags & FL_ONTRAIN) == 0)
 	{
 		// BSVR start
 #ifdef VR_SDK_ORIGINAL

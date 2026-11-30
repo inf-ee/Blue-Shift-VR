@@ -94,10 +94,8 @@ void CHANGE_LEVEL(char* s1, char* s2);
 // BSVR end
 
 // BSVR start
-namespace
-{
-bool _isBogusMessage = false;
-}
+// One flag for the whole DLL (inline variable): a bogus MESSAGE_BEGIN in one file must also swallow the WRITE_* and MESSAGE_END calls made from another
+inline bool _isBogusMessage = false;
 
 inline void MESSAGE_BEGIN_IMPL(const char* msg_args, int msg_dest, int msg_type, const float* pOrigin = nullptr, edict_t* ed = nullptr)
 {

@@ -224,9 +224,6 @@ void CBasePlayerWeapon::SendWeaponAnim(int iAnim, int body)
 	// BSVR end
 
 	HUD_SendWeaponAnim(iAnim, body, false);
-	// BSVR start
-	InterCept_EV_WeaponAnimation(iAnim, body);
-	// BSVR end
 }
 
 /*

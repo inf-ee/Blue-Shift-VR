@@ -23,6 +23,7 @@ public:
 
 	CVRControllerModel* GetModel() const;
 	void PlayWeaponAnimation(int iAnim, int body);
+	void SetWeaponModel(string_t modelName);
 	void PlayWeaponMuzzleflash();
 
 	inline void SetHasFlashlight(bool hasFlashlight) { m_hasFlashlight = hasFlashlight; }

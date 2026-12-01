@@ -345,6 +345,20 @@ CVRControllerModel* VRController::GetModel() const
 	return m_hModel;
 }
 
+// Switches the model right away instead of on the next UpdateModel
+void VRController::SetWeaponModel(string_t modelName)
+{
+	if (FStringNull(modelName))
+		return;
+
+	m_modelName = modelName;
+	CVRControllerModel* pModel = GetModel();
+	if (!FStrEq(STRING(pModel->pev->model), STRING(modelName)))
+	{
+		pModel->SetModel(modelName);
+	}
+}
+
 void VRController::PlayWeaponAnimation(int iAnim, int body)
 {
 	if (!IsValid())

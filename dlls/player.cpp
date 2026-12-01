@@ -6160,6 +6160,9 @@ void CBasePlayer::PlayMeleeSmackSound(CBaseEntity* pSmackedEntity, const int wea
 void CBasePlayer::PlayVRWeaponAnimation(int iAnim, int body)
 {
 	//pev->weaponanim = iAnim;
+	// Deploy sets the new view model and sends its draw animation before the controller's next UpdateModel.
+	// Show the new model first, or the sequence lands on the previous model (invalid sequence) and is reset to 0.
+	m_vrControllers[VRControllerID::WEAPON].SetWeaponModel(pev->viewmodel);
 	m_vrControllers[VRControllerID::WEAPON].PlayWeaponAnimation(iAnim, body);
 }
 

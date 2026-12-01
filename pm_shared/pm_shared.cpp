@@ -1898,10 +1898,6 @@ bool PM_TryToUnstuck(Vector base)
 	return true;
 }
 
-// BSVR start
-#define PM_CHECKSTUCK_MINTIME 0.05  // Don't check again too quickly.
-// BSVR end
-
 bool PM_CheckStuck()
 {
 	Vector base;

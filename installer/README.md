@@ -6,8 +6,9 @@ It finds Steam through the registry (on Linux, in its usual folders), finds the 
 app manifest, waits for Half-Life to be installed as its own game because Steam only lists mods under it,
 then creates `<Half-Life>\bsvr\` and `<Half-Life>\bsvr_hd\` with:
 
-- the embedded payload: `liblist.gam`, `delta.lst`, the `game.*` icons, `dlls\hl.dll`,
-  `cl_dlls\client.dll`, `maps\ba_yard4a.ent`, the SD weapon view models in `models\`, licenses, and the
+- the embedded payload: `liblist.gam`, `delta.lst`, the `game.*` icons, the game libraries for this Half-Life's
+  platform only (`dlls\hl.dll` and `cl_dlls\client.dll` next to `hl.exe`, `dlls/hl.so` and `cl_dlls/client.so` next to
+  `hl_linux`; the other platform's are removed if present), `maps\ba_yard4a.ent`, the SD weapon view models in `models\`, licenses, and the
   VR runtime assets from Half-Life: VR (see Payload below): the SteamVR input manifest and default bindings in `actions\`,
   the HUD sprite sheets as PNG in `textures\hud\`, the SteamVR loading skyboxes in `textures\skybox\`, `sprites\black.spr`
   and `sound\plats\train_use2.wav`;
@@ -96,8 +97,9 @@ so the release notes and the main README tell Linux players to `chmod +x` the in
 ### Linux
 
 The installer supports both a native Linux Half-Life (it has `hl_linux` and `hl.sh`) and a Windows one run through
-Proton (it has `hl.exe`). It installs whatever is embedded: `hl.so`/`client.so` for native, `hl.dll`/`client.dll` for Proton.
-`liblist.gam` lists both game libraries, and the engine picks the one for its platform.
+Proton (it has `hl.exe`). It installs only the libraries for that Half-Life: `hl.so`/`client.so` for native,
+`hl.dll`/`client.dll` for Proton, and removes the other pair if an earlier version or a switch between native and Proton
+left it. `liblist.gam` lists both game libraries, and the engine loads the one for its platform.
 
 Build the native libraries with `linux/build-steamrt.sh` (needs docker). It runs `make` in the pinned Steam Runtime 1
 (scout) SDK container, so the libraries need only glibc 2.6 and no system `libstdc++`. A plain `make` in `linux/`

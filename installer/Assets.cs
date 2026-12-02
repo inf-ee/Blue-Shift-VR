@@ -112,8 +112,9 @@ static class Assets
     // Embedded resource "payload/dlls/hl.dll" goes to "<mod>/dlls/hl.dll", and so on.
     // "halflife/openvr_api.dll" goes next to hl.exe, where Windows resolves client.dll's imports; likewise
     // "halflife/libopenvr_api.so" goes next to hl.sh, which puts that folder on LD_LIBRARY_PATH for client.so.
-    // Each set is installed only for the game it is for: native Linux Half-Life has no hl.exe, a Windows one
-    // (also under Proton) has no hl_linux.
+    // Each set of libraries (the mod's and the Half-Life folder's) is installed only for the game it is for:
+    // native Linux Half-Life has no hl.exe, a Windows one (also under Proton) has no hl_linux. The other set is
+    // removed if an earlier version or a switch between native and Proton left it.
     // "halflife/bsvr_hd/models/v_357.mdl" goes to the HD game folder next to the mod, "<Half-Life>/bsvr_hd/models/v_357.mdl".
     static void ExtractPayload(string modDir, string halfLifeDir)
     {
@@ -130,13 +131,19 @@ static class Assets
             var normalized = name.Replace('\\', '/');
             var isHalfLifeRoot = normalized.StartsWith("halflife/");
             var relative = normalized[(isHalfLifeRoot ? "halflife/".Length : "payload/".Length)..];
+            var target = Path.Combine(isHalfLifeRoot ? halfLifeDir : modDir, relative);
+            var label = isHalfLifeRoot ? $"{relative} (Half-Life folder)" : relative;
             var engine = Path.GetExtension(relative) switch { ".dll" => "hl.exe", ".so" => "hl_linux", _ => null };
-            if (isHalfLifeRoot && engine is not null && !File.Exists(Path.Combine(halfLifeDir, engine)))
+            if (engine is not null && !File.Exists(Path.Combine(halfLifeDir, engine)))
             {
+                if (File.Exists(target))
+                {
+                    File.Delete(target);
+                    Console.WriteLine($"  {label}: removed, it is for the other platform");
+                }
                 continue;
             }
-            var target = Path.Combine(isHalfLifeRoot ? halfLifeDir : modDir, relative);
-            Console.WriteLine(isHalfLifeRoot ? $"  {relative} (Half-Life folder)" : $"  {relative}");
+            Console.WriteLine($"  {label}");
 
             Directory.CreateDirectory(Path.GetDirectoryName(target)!);
             using var source = assembly.GetManifestResourceStream(name)!;

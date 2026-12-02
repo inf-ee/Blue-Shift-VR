@@ -48,7 +48,10 @@ void Interact::HandleTeleport(const vr::InputDigitalActionData_t& data, const st
 		// A teleport held when the menu opened and let go in the menu would otherwise stay active after resume
 		else if (data.bChanged && !data.bState && g_vrInput.IsInGame())
 		{
-			ServerCmd("vrtele 0");
+			// Queued, not ServerCmd: input is also read while the engine runs a command (the loading screen of a
+			// changelevel counts as the menu), and ServerCmd re-tokenizes the engine's command arguments right away,
+			// so changelevel2 read "vrtele" as the map name
+			EngineClientCmd("cmd vrtele 0");
 		}
 		// BSVR end
 		return;
@@ -57,7 +60,7 @@ void Interact::HandleTeleport(const vr::InputDigitalActionData_t& data, const st
 	if (data.bChanged)
 	{
 		bool on = data.bActive && data.bState;
-		ServerCmd(on ? "vrtele 1" : "vrtele 0");
+		EngineClientCmd(on ? "cmd vrtele 1" : "cmd vrtele 0");
 	}
 }
 

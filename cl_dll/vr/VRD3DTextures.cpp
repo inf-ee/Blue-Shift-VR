@@ -197,7 +197,7 @@ bool FillD3DCopy(const D3DCopy& copy, const uint8_t (&rgba)[4])
 	GLfloat previousClearColor[4]{};
 	glGetIntegerv(VRGL_FRAMEBUFFER_BINDING, &previousDrawFramebuffer);
 	glGetFloatv(GL_COLOR_CLEAR_VALUE, previousClearColor);
-	const GLboolean scissor = glIsEnabled(GL_SCISSOR_TEST);
+	const bool scissor = glIsEnabled(GL_SCISSOR_TEST) != GL_FALSE;
 	if (scissor)
 		glDisable(GL_SCISSOR_TEST);
 	glBindFramebuffer(VRGL_DRAW_FRAMEBUFFER, drawFramebuffer);
@@ -331,7 +331,7 @@ ID3D11Texture2D* CopyToD3D(GLuint glTexture)
 	GLint previousDrawFramebuffer = 0;
 	glGetIntegerv(VRGL_READ_FRAMEBUFFER_BINDING, &previousReadFramebuffer);
 	glGetIntegerv(VRGL_FRAMEBUFFER_BINDING, &previousDrawFramebuffer);
-	const GLboolean scissor = glIsEnabled(GL_SCISSOR_TEST);
+	const bool scissor = glIsEnabled(GL_SCISSOR_TEST) != GL_FALSE;
 	if (scissor)
 		glDisable(GL_SCISSOR_TEST);
 
@@ -383,5 +383,35 @@ void VRTextureSubmitted()
 	// unflushed, the headset stays black
 	if (textureMode == TextureMode::Direct3D)
 		d3dContext->Flush();
+#endif
+}
+
+void VRD3DTexturesShutdown()
+{
+#ifdef _WIN32
+	// The OpenGL side (textures on the shared memory, memory objects, framebuffers) isn't deleted: the engine's OpenGL
+	// context may already be gone, and its objects go with it
+	for (auto& entry : d3dCopies)
+	{
+		if (entry.second.texture != nullptr)
+			entry.second.texture->Release();
+	}
+	d3dCopies.clear();
+	if (blackTexture.texture != nullptr)
+		blackTexture.texture->Release();
+	blackTexture = D3DCopy{};
+	if (d3dContext != nullptr)
+	{
+		d3dContext->ClearState();
+		d3dContext->Release();
+		d3dContext = nullptr;
+	}
+	if (d3dDevice != nullptr)
+	{
+		d3dDevice->Release();
+		d3dDevice = nullptr;
+	}
+	// nothing is handed to SteamVR after this; if something is, it isn't set up again
+	textureMode = TextureMode::OpenGL;
 #endif
 }

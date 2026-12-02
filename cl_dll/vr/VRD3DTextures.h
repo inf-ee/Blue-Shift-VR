@@ -15,3 +15,6 @@ void VRFixSkyboxTextures(vr::Texture_t* vrTextures, uint32_t count);
 
 // Call after handing an eye image or the menu overlay to SteamVR
 void VRTextureSubmitted();
+
+// Call after vr::VR_Shutdown: releases the Direct3D 11 device and textures
+void VRD3DTexturesShutdown();

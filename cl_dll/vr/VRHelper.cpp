@@ -477,6 +477,7 @@ void VRHelper::Shutdown()
 		vrSystem = nullptr;
 		vrCompositor = nullptr;
 	}
+	VRD3DTexturesShutdown();
 }
 // BSVR end
 

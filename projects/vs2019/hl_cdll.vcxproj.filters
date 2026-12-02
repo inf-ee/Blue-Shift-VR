@@ -420,6 +420,9 @@
     <ClCompile Include="..\..\cl_dll\vr\VRTextureHelper.cpp">
       <Filter>Source Files\vr</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\cl_dll\vr\VRD3DTextures.cpp">
+      <Filter>Source Files\vr</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\external\lodepng\lodepng.cpp">
       <Filter>Source Files\external</Filter>
     </ClCompile>
@@ -924,6 +927,9 @@
       <Filter>Header Files\vr</Filter>
     </ClInclude>
     <ClInclude Include="..\..\cl_dll\vr\VRTextureHelper.h">
+      <Filter>Header Files\vr</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\cl_dll\vr\VRD3DTextures.h">
       <Filter>Header Files\vr</Filter>
     </ClInclude>
     <ClInclude Include="..\..\external\lodepng\lodepng.h">

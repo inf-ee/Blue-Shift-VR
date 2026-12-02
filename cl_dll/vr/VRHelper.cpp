@@ -14,6 +14,7 @@
 #include "VRTextureHelper.h"
 #include "VRRenderer.h"
 #include "vr_gl.h"
+#include "VRD3DTextures.h"
 #include "VRInput.h"
 #include "pm_defs.h"
 #include "VRSettings.h"
@@ -476,6 +477,7 @@ void VRHelper::Shutdown()
 		vrSystem = nullptr;
 		vrCompositor = nullptr;
 	}
+	VRD3DTexturesShutdown();
 }
 // BSVR end
 
@@ -732,6 +734,7 @@ void VRHelper::InternalSubmitImage(VREyeMode eyeMode, vr::EVREye eEye)
 		break;
 	}
 
+	VRFixTexture(vrTexture);
 	ClearGLErrors();
 	auto vrError = vrCompositor->Submit(eEye, &vrTexture);
 	auto glError = glGetError();
@@ -741,6 +744,7 @@ void VRHelper::InternalSubmitImage(VREyeMode eyeMode, vr::EVREye eEye)
 	{
 		gEngfuncs.Con_DPrintf("ERROR: Failed to submit texture to HMD, vrError: %i, glError: %i\n", vrError, glError);
 	}
+	VRTextureSubmitted();
 }
 
 void VRHelper::InternalSubmitImages(VREyeMode eyeMode)
@@ -1670,6 +1674,7 @@ void VRHelper::SetSkybox(const char* name)
 		m_skyboxTextures[i].eColorSpace = vr::ColorSpace_Auto;
 		m_skyboxTextures[i].handle = reinterpret_cast<void*>(VRTextureHelper::Instance().GetVRSkyboxTexture(name, i));
 	}
+	VRFixSkyboxTextures(m_skyboxTextures, 6);
 
 #ifdef _WIN32
 	// SteamVR's 32-bit Linux vrclient.so crashes on this with OpenGL textures (null pointer read inside it),

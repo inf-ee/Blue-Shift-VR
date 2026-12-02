@@ -120,6 +120,7 @@ HL1_OBJS = \
 	$(HL1_OBJ_DIR)/vr/VRWeaponWheel.o \
 	$(HL1_OBJ_DIR)/vr/VRRenderer.o \
 	$(HL1_OBJ_DIR)/vr/VRTextureHelper.o \
+	$(HL1_OBJ_DIR)/vr/VRD3DTextures.o \
 	$(HL1_OBJ_DIR)/external/lodepng/lodepng.o \
 	$(HL1_OBJ_DIR)/vr/vr_gl.o \
 

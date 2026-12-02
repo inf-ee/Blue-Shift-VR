@@ -6,6 +6,7 @@
 #include "VRInput.h"
 #include "VRRenderer.h"
 #include "VRHelper.h"
+#include "VRD3DTextures.h"
 
 namespace
 {
@@ -20,6 +21,9 @@ unsigned int GetVRMenuTextureHandle()
 	return gVRRenderer.GetHelper()->GetHLMenuTexture();
 	// BSVR end
 }
+
+// Type of the texture last handed to the menu overlay: SteamVR reports v the other way round for Direct3D textures
+vr::ETextureType menuTextureType = vr::TextureType_OpenGL;
 
 // Whether the game's mouse button is held down by the menu click, and where the cursor was last
 bool menuButtonDown = false;
@@ -158,6 +162,8 @@ void VRInput::CreateHLMenu()
 	texture.eColorSpace = vr::ColorSpace_Gamma;
 	texture.eType = vr::TextureType_OpenGL;
 	texture.handle = reinterpret_cast<void*>(GetVRMenuTextureHandle());
+	// with Intel's driver even one OpenGL texture handed to SteamVR breaks the Direct3D 11 copies later
+	VRFixTexture(texture);
 	error = vr::VROverlay()->SetOverlayTexture(m_hlMenu, &texture);
 	if (error != vr::VROverlayError_None)
 	{
@@ -276,6 +282,8 @@ void VRInput::HandleHLMenuInput()
 		const float texWidth = (float)gVRRenderer.GetHelper()->GetHLMenuTextureWidth();
 		const float texHeight = (float)gVRRenderer.GetHelper()->GetHLMenuTextureHeight();
 		const float aspect = (texWidth > 0.f && texHeight > 0.f) ? texHeight / texWidth : 1.f;
+		if (menuTextureType == vr::TextureType_DirectX)
+			results.vUVs.v[1] = 1.f - results.vUVs.v[1];
 #ifdef _WIN32
 		const float overlayV = results.vUVs.v[1];
 #else
@@ -345,7 +353,10 @@ void VRInput::ShowHLMenu()
 	texture.eColorSpace = vr::ColorSpace_Auto;
 	texture.eType = vr::TextureType_OpenGL;
 	texture.handle = reinterpret_cast<void*>(GetVRMenuTextureHandle());
+	VRFixTexture(texture);
+	menuTextureType = texture.eType;
 	error = vr::VROverlay()->SetOverlayTexture(m_hlMenu, &texture);
+	VRTextureSubmitted();
 	if (error != vr::VROverlayError_None)
 	{
 		gEngfuncs.Con_DPrintf("Could not update HL menu overlay texture: %s\n", vr::VROverlay()->GetOverlayErrorNameFromEnum(error));

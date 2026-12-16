@@ -345,8 +345,12 @@ void VRRenderer::RenderVRHandsAndHUDAndStuff()
 	};
 	ControllerModelData rightEmptyHand;
 	ControllerModelData leftEmptyHand;
-	const ControllerModelData& rightModel = getShownModel(gHUD.m_rightControllerModelData, gHUD.m_leftControllerModelData, rightEmptyHand);
-	const ControllerModelData& leftModel = getShownModel(gHUD.m_leftControllerModelData, gHUD.m_rightControllerModelData, leftEmptyHand);
+	// Only the dominant hand previews the hovered item. Keep the networked
+	// controller data intact for input, cancel and the eventual weapon change.
+	const auto* preview = VR::WeaponWheel::GetPreview();
+	const bool leftHanded = CVAR_GET_FLOAT("vr_lefthand_mode") != 0.f;
+	const ControllerModelData& rightModel = preview && !leftHanded ? *preview : getShownModel(gHUD.m_rightControllerModelData, gHUD.m_leftControllerModelData, rightEmptyHand);
+	const ControllerModelData& leftModel = preview && leftHanded ? *preview : getShownModel(gHUD.m_leftControllerModelData, gHUD.m_rightControllerModelData, leftEmptyHand);
 	// BSVR end
 
 	m_numRightControllerAttachments = 0;

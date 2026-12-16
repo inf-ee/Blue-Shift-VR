@@ -13,6 +13,7 @@
 #include "VRHelper.h"
 #include "VRTextureHelper.h"
 #include "VRRenderer.h"
+#include "VRWeaponWheel.h"
 #include "vr_gl.h"
 #include "VRD3DTextures.h"
 #include "VRInput.h"
@@ -651,6 +652,7 @@ bool VRHelper::UpdatePositions(int viewent)
 		}
 	}
 
+	VR::WeaponWheel::Close();
 	return false;
 }
 
@@ -1226,6 +1228,9 @@ void VRHelper::UpdateControllers(const Vector& smoothOffset)
 
 	m_leftControllerPosition = m_leftControllerPosition + smoothOffset;
 	m_rightControllerPosition = m_rightControllerPosition + smoothOffset;
+
+	// Button polling precedes WaitGetPoses. Resolve the wheel with the hand we will render.
+	VR::Input::Weapons::UpdateSelection(leftHandMode ? leftControllerIndex : rightControllerIndex, positions);
 
 	if (leftHandMode)
 	{

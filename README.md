@@ -15,6 +15,10 @@
 </p>
 
 <p align="center">
+  <b>Also in VR:</b> <a href="https://github.com/inf-ee/Opposing-Force-VR">Half-Life: Opposing Force</a>
+</p>
+
+<p align="center">
   <a href="#installation">Installation</a> ·
   <a href="#features">Features</a> ·
   <a href="#status">Status</a> ·
